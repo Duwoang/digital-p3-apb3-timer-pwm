@@ -90,6 +90,8 @@ Hand trace for `N = 5, H = 2`, first cycles after `ENABLE` is written:
 | Wait states | 0 | 0; `PADDR`/`PWRITE`/`PWDATA` are already valid and stable during SETUP |
 | Cost | — | extra `PRDATA`/`PSLVERR` output flip-flops (exact count/area measured by Yosys) |
 
+![APB3 read, both versions](apb_read_timing.png)
+
 Version 0 is kept in the repository to show the result before and after.
 
 ## 7. Timing assumptions

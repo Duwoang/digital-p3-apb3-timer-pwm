@@ -6,7 +6,7 @@ Last updated: 2026-12-30
 
 | Gate | Scope | Status | Evidence |
 |---|---|---|---|
-| G0 | `docs/SPEC.md` frozen, 3 `sky130` libs downloaded & SHA-256 verified | PASS | `docs/SPEC.md`, `~/pdk/sky130_fd_sc_hd__*.lib` |
+| G0 | `docs/SPEC.md` frozen, 3 `sky130` libs downloaded & SHA-256 verified | PASS | `docs/SPEC.md`, SHA-256 values in `scripts/get_libs.sh` |
 | G1 | `timer_core`, `pwm_core`, `irq_ctrl`, `tb_timer_pwm` (S10, S11) | PASS | `results/tb_timer_pwm.log` |
 | G2 | `apb_regs` (`REG_OUT=0,1`), `apb_timer_top`, `apb_master`, `apb_timer_sva`, `tb_apb_timer_top` (S01–S09, S12–S17) | PASS | `results/tb_apb_timer_top_r0.log`, `results/tb_apb_timer_top_r1.log`, `results/func_cov.log` (`4/4`) |
 | G3 | `constraints/apb_timer.sdc`, Yosys synth, 3-corner OpenSTA (`REG_OUT=0`, `PERIOD=20`) | PASS | `STA_FLOW_OK=YES`, `TIMING_TARGET_MET=PASS`, `results/asic/sta_r0_p20_*.log` |

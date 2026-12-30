@@ -4,7 +4,7 @@
 - Verilator: `5.020 2024-01-01 rev (Debian 5.020-1)`
 - Yosys: `0.33`
 - OpenSTA: `2.3.1`
-- GNU Make: `4.3`, Python: `3.7.12` (stdlib only)
+- GNU Make: `4.3`, Python 3 (standard library only)
 - CI: GitHub Actions `ubuntu-24.04`, Verilator from apt; regression and lint only
 
 ## Standard-cell libraries (not committed)

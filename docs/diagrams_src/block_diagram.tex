@@ -14,7 +14,7 @@
   \draw[bus,->] (rg.west |- 0,-3.4) -- (-4.6,-3.4) node[port,left] {PRDATA[31:0]}; \buswidth{-2.9,-3.4}{32}
   \draw[wire,->] (rg.west |- 0,-4.4) -- (-4.6,-4.4) node[port,left] {PREADY PSLVERR};
   % config
-  \draw[bus,->] (rg.east |- 0,0) -- node[port,above,pos=0.42] {pwm\_en, duty} (pw.west);
+  \draw[bus,->] (rg.east |- 0,0) -- node[port,above,pos=0.42] {enable, pwm\_en, duty} (pw.west);
   \draw[bus,->] (rg.east |- 0,-2.4) -- node[port,above,pos=0.42] {enable, period} (tm.west);
   \draw[wire,->] (rg.east |- 0,-4.8) -- node[port,above,pos=0.42] {irq\_en, irq\_clr} (iq.west);
   \draw[bus,->] (tm.north) -- node[port,right] {count} (pw.south);
@@ -25,7 +25,6 @@
   \begin{scope}[on background layer]
     \draw[dashed, line width=0.8pt, black!50, rounded corners=3pt] (-3.9,1.3) rectangle (11.1,-6.6);
     \node[font=\small\ttfamily, anchor=south east, text=black!70] at (10.9,-6.5) {apb\_timer\_top};
-    \node[note, anchor=south west] at (-3.7,-6.45) {status read-back (count, irq\_pending, pwm\_out) to apb\_regs not drawn};
   \end{scope}
 \end{tikzpicture}
 \end{document}
