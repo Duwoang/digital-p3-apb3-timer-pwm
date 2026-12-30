@@ -1,0 +1,15 @@
+# Simulation
+build/
+*.vcd
+*.fst
+coverage.dat
+
+# Liberty files are downloaded by scripts/get_libs.sh, never committed
+*.lib
+
+# Editor / OS / Python
+.vscode/
+*.swp
+__pycache__/
+.DS_Store
+Thumbs.db
