@@ -4,7 +4,7 @@
 
 A complete APB3 timer / PWM / interrupt IP taken from specification to `sky130_fd_sc_hd` standard cells: full I/O timing constraints, 3-corner pre-layout OpenSTA, a timing-driven redesign of the bus outputs (`REG_OUT = 0 → 1`), and zero-delay gate-level simulation.
 
-Author: **DungHoang**, Electronics & Telecommunications student at HCMUT. Companion projects: [verilog-datapath-arithmetic](https://github.com/Duwoang/verilog-datapath-arithmetic) (architecture comparison), [digital-p1-rtl-cpu9](https://github.com/Duwoang/digital-p1-rtl-cpu9) (9-bit CPU, FSM and datapath control), [digital-p2-uart-fifo-ip](https://github.com/Duwoang/digital-p2-uart-fifo-ip) (verification: coverage, mutation, baud tolerance).
+Author: **DungHoang**, Electronics & Telecommunications student at HCMUT. Companion projects: [verilog-datapath-arithmetic](https://github.com/Duwoang/verilog-datapath-arithmetic) (architecture comparison), [digital-p1-rtl-cpu9](https://github.com/Duwoang/digital-p1-rtl-cpu9) (9-bit CPU, FSM and datapath control), [digital-p2-uart-fifo-ip](https://github.com/Duwoang/digital-p2-uart-fifo-ip) (verification: coverage, mutation, baud tolerance), [digital-p4-async-fifo-cdc](https://github.com/Duwoang/digital-p4-async-fifo-cdc) (async FIFO, CDC).
 
 ## At a Glance
 
