@@ -1,6 +1,6 @@
 # STATUS: APB3 Timer / PWM Peripheral
 
-Last updated: 2026-12-22
+Last updated: 2026-12-30
 
 ## Gates
 
@@ -12,9 +12,10 @@ Last updated: 2026-12-22
 | G3 | `constraints/apb_timer.sdc`, Yosys synth, 3-corner OpenSTA (`REG_OUT=0`, `PERIOD=20`) | PASS | `STA_FLOW_OK=YES`, `TIMING_TARGET_MET=PASS`, `results/asic/sta_r0_p20_*.log` |
 | G4 | `REG_OUT=1`, `ss` & `tt` timing sweeps | PASS | `results/asic/sweep_ss_n40C_1v40.csv`, `results/asic/sweep_tt_025C_1v80.csv` |
 | G5 | Gate-level simulation (`REG_OUT=0,1` + 1-gate negative test), README filled | PASS | `results/asic/gls_r0.log`, `results/asic/gls_r1.log` |
+| CI | GitHub Actions `ci` on `main` (`a2f08c6`, `make regress`: regression + lint only) | PASS | [Actions](https://github.com/Duwoang/digital-p3-apb3-timer-pwm/actions/workflows/ci.yml) |
 
 ## Notes
 
 - **Lint:** `5/5` RTL modules PASS (`0` warnings).
 - **GLS negative check:** flipping 1 `sky130_fd_sc_hd__nand2_1` → `nor2_1` in `net_r0.v` made `gls.sh` fail immediately (`S05_unmap_rd_err`, `sb_pslverr`), then restored clean (`45/45` checks PASS).
-- **Not run:** S18 checker self-test, CI on GitHub (runs at the first push), P&R / SDF timing.
+- **Not run:** S18 checker self-test, STA and gate-level simulation on CI (require `sky130` libs), P&R / SDF timing.

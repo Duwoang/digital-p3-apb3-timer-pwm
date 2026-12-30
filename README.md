@@ -1,5 +1,7 @@
 # APB3 Timer / PWM Peripheral in SystemVerilog
 
+[![ci](https://github.com/Duwoang/digital-p3-apb3-timer-pwm/actions/workflows/ci.yml/badge.svg)](https://github.com/Duwoang/digital-p3-apb3-timer-pwm/actions/workflows/ci.yml)
+
 A complete APB3 timer / PWM / interrupt IP taken from specification to `sky130_fd_sc_hd` standard cells: full I/O timing constraints, 3-corner pre-layout OpenSTA, a timing-driven redesign of the bus outputs (`REG_OUT = 0 → 1`), and zero-delay gate-level simulation.
 
 Author: **DungHoang**, Electronics & Telecommunications student at HCMUT. Companion projects: [digital-p1-rtl-cpu9](https://github.com/Duwoang/digital-p1-rtl-cpu9) (9-bit CPU), [verilog-datapath-arithmetic](https://github.com/Duwoang/verilog-datapath-arithmetic).
