@@ -1,0 +1,5 @@
+HIT  apb_timer_sva.sv             c_back_to_back                   807
+HIT  apb_timer_sva.sv             c_clear_at_rollover              6
+HIT  apb_timer_sva.sv             c_read_count_running             13
+HIT  apb_timer_sva.sv             c_write_error                    109
+== functional coverage: 4/4 cover points hit ==

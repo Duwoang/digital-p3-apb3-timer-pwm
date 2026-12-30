@@ -1,0 +1,7 @@
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+PASS lint apb_regs
+PASS lint apb_timer_top
+PASS lint irq_ctrl
+PASS lint pwm_core
+PASS lint timer_core
+== lint: 5 pass, 0 fail, 0 skip ==

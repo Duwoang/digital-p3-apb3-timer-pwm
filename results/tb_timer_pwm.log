@@ -1,0 +1,27 @@
+INFO tb_timer_pwm seed=1
+PASS N1_H0_rollovers
+PASS N1_H0_hi_cycles
+PASS N1_H0_count_clr
+PASS N1_H0_pwm_low
+PASS N1_H1_rollovers
+PASS N1_H1_hi_cycles
+PASS N1_H1_count_clr
+PASS N1_H1_pwm_low
+PASS N2_H1_rollovers
+PASS N2_H1_hi_cycles
+PASS N2_H1_count_clr
+PASS N2_H1_pwm_low
+PASS N5_H2_rollovers
+PASS N5_H2_hi_cycles
+PASS N5_H2_count_clr
+PASS N5_H2_pwm_low
+PASS N4_H4_rollovers
+PASS N4_H4_hi_cycles
+PASS N4_H4_count_clr
+PASS N4_H4_pwm_low
+PASS N100_H37_rollovers
+PASS N100_H37_hi_cycles
+PASS N100_H37_count_clr
+PASS N100_H37_pwm_low
+ALL PASS
+- tb/tb_timer_pwm.sv:55: Verilog $finish
