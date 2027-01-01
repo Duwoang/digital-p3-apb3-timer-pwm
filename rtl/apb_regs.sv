@@ -84,7 +84,7 @@ module apb_regs #(
   assign wr_ok   = psel && penable && pwrite && !err_wr;
   assign irq_clr = wr_ok && (paddr == ADDR_STATUS) && pwdata[0];
 
-  // Register bank writes (only at completing ACCESS edge with !err_val)
+  // Register bank writes (only at completing ACCESS edge with !err_wr)
   always_ff @(posedge clk) begin
     if (!rst_n) begin
       ctrl_q   <= 3'd0;
