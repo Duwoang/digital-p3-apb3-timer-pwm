@@ -30,7 +30,7 @@
   check -assert
   select -assert-none t:*DLATCH*
   dfflibmap -liberty /home/dell/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
-  abc -D 1000 -script /tmp/tmp.soGISlk0K6 -liberty /home/dell/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+  abc -D 1000 -script /tmp/tmp.h4hW0O55Ns -liberty /home/dell/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
   opt_clean -purge
   iopadmap -bits -outpad sky130_fd_sc_hd__buf_4 A:X apb_timer_top
   hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
@@ -583,12 +583,12 @@ Removed 0 multiplexer ports.
       Old ports: A=31'0000000000000000000000000000000, B={ 28'0000000000000000000000000000 $auto$wreduce.cc:461:run$251 [2:0] 15'000000000000000 $auto$wreduce.cc:461:run$252 [15:0] 15'000000000000000 $auto$wreduce.cc:461:run$253 [15:0] 15'000000000000000 $auto$wreduce.cc:461:run$254 [15:0] 29'00000000000000000000000000000 $flatten\u_regs.$6\rd_val[31:0] [1:0] $auto$wreduce.cc:461:run$255 [30:0] }, Y=\u_regs.rd_val [30:0]
       New ports: A=17'00000000000000000, B={ 14'00000000000000 $auto$wreduce.cc:461:run$251 [2:0] 1'0 $auto$wreduce.cc:461:run$252 [15:0] 1'0 $auto$wreduce.cc:461:run$253 [15:0] 1'0 $auto$wreduce.cc:461:run$254 [15:0] 15'000000000000000 $flatten\u_regs.$6\rd_val[31:0] [1:0] $auto$wreduce.cc:461:run$255 [0] 1'0 $auto$wreduce.cc:461:run$255 [0] 4'0000 $auto$wreduce.cc:461:run$255 [0] 3'000 $auto$wreduce.cc:461:run$255 [0] $auto$wreduce.cc:461:run$255 [0] 2'00 $auto$wreduce.cc:461:run$255 [0] $auto$wreduce.cc:461:run$255 [0] }, Y={ \u_regs.rd_val [20] \u_regs.rd_val [15:0] }
       New connections: { \u_regs.rd_val [30:21] \u_regs.rd_val [19:16] } = { \u_regs.rd_val [20] 5'00000 \u_regs.rd_val [20] 1'0 \u_regs.rd_val [20] 5'00000 }
-    Consolidated identical input bits for $mux cell $flatten\u_regs.$ternary$rtl/apb_regs.sv:123$74:
+    Consolidated identical input bits for $mux cell $flatten\u_regs.$ternary$rtl/apb_regs.sv:124$74:
       Old ports: A=0, B=\u_regs.rd_val, Y=\PRDATA
       New ports: A=31'0000000000000000000000000000000, B=\u_regs.rd_val [30:0], Y=\PRDATA [30:0]
       New connections: \PRDATA [31] = 1'0
   Optimizing cells in module \apb_timer_top.
-    Consolidated identical input bits for $mux cell $flatten\u_regs.$ternary$rtl/apb_regs.sv:123$74:
+    Consolidated identical input bits for $mux cell $flatten\u_regs.$ternary$rtl/apb_regs.sv:124$74:
       Old ports: A=31'0000000000000000000000000000000, B=\u_regs.rd_val [30:0], Y=\PRDATA [30:0]
       New ports: A=17'00000000000000000, B={ \u_regs.rd_val [20] \u_regs.rd_val [15:0] }, Y={ \PRDATA [20] \PRDATA [15:0] }
       New connections: { \PRDATA [30:21] \PRDATA [19:16] } = { \PRDATA [20] 5'00000 \PRDATA [20] 1'0 \PRDATA [20] 5'00000 }
@@ -755,10 +755,10 @@ Removed 0 unused modules.
 
 === apb_timer_top ===
 
-   Number of wires:                321
-   Number of wire bits:           1276
-   Number of public wires:          67
-   Number of public wire bits:     433
+   Number of wires:                322
+   Number of wire bits:           1277
+   Number of public wires:          68
+   Number of public wire bits:     434
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
@@ -1057,7 +1057,7 @@ ABC: ABC command line: "source <abc-temp-dir>/abc.script".
 ABC: 
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_lib -w /home/dell/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib 
-ABC: Parsing finished successfully.  Parsing time =     0.10 sec
+ABC: Parsing finished successfully.  Parsing time =     0.08 sec
 ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
 ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
 ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
@@ -1152,10 +1152,10 @@ ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2
 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
-ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/home/dell/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use).  Time =     0.15 sec
-ABC: Memory =   19.81 MB. Time =     0.15 sec
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/home/dell/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use).  Time =     0.12 sec
+ABC: Memory =   19.81 MB. Time =     0.12 sec
 ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
-ABC: + source /tmp/tmp.soGISlk0K6 
+ABC: + source /tmp/tmp.h4hW0O55Ns 
 ABC: Cannot meet the target required times (1000.00). Continue anyway.
 ABC: WireLoad = "none"  Gates =    616 ( 18.2 %)   Cap =  5.6 ff (  6.7 %)   Area =     3313.18 ( 76.1 %)   Delay =  1610.76 ps  ( 26.6 %)               
 ABC: Path  0 --      63 : 0    1 pi                        A =   0.00  Df =   0.0   -0.0 ps  S =   0.0 ps  Cin =  0.0 ff  Cout =   2.5 ff  Cmax =   0.0 ff  G =    0  
@@ -1239,7 +1239,7 @@ Removing temp directory.
 
 12. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \apb_timer_top..
-Removed 0 unused cells and 507 unused wires.
+Removed 0 unused cells and 508 unused wires.
 
 13. Executing IOPADMAP pass (mapping inputs/outputs to IO-PAD cells).
 Marking already mapped port: sky130_fd_sc_hd__buf_4.X[0].
@@ -1353,6 +1353,6 @@ Found and reported 0 problems.
 Dumping module `\apb_timer_top'.
 
 Warnings: 26 unique messages, 234 total
-End of script. Logfile hash: 58f8fc07b5, CPU: user 1.04s system 0.09s, MEM: 42.20 MB peak
+End of script. Logfile hash: e3fb77e22b, CPU: user 0.81s system 0.08s, MEM: 42.45 MB peak
 Yosys 0.33 (git sha1 2584903a060, gcc 12.3.0-0 -fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/yosys_1693941697146/work=/usr/local/src/conda/yosys-0.33 -fdebug-prefix-map=/home/dell/eda-env=/usr/local/src/conda-prefix -fPIC -Os)
-Time spent: 41% 1x abc (0 sec), 9% 1x dfflibmap (0 sec), ...
+Time spent: 42% 1x abc (0 sec), 9% 2x read_liberty (0 sec), ...

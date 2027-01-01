@@ -1,6 +1,6 @@
 # Specification: APB3 Timer / PWM Peripheral
 
-Status: **FROZEN v1.0**. Any later change here goes in the same commit as the RTL and the test that it affects.
+Status: **v1.1** (updated from FROZEN v1.0 for `REG_OUT = 1` registered error gating; `REG_OUT = 0` unchanged). Any later change here goes in the same commit as the RTL and the test that it affects.
 
 ## 1. Scope
 
@@ -85,14 +85,15 @@ Hand trace for `N = 5, H = 2`, first cycles after `ENABLE` is written:
 | | `REG_OUT = 0` | `REG_OUT = 1` |
 |---|---|---|
 | `PRDATA`, `PSLVERR` | combinational from `PADDR` / `PWDATA` | captured at the end of SETUP |
+| Write-enable error gating (`wr_ok`) | combinational `err_val` | `v1.0`: combinational `err_val`; **`v1.1`**: registered `pslverr_q` (`err_wr`) captured at end of SETUP |
 | Longest path type | input → output | input → flip-flop (`in2reg`) |
 | COUNT / STATUS value returned | value before the completing edge (end of ACCESS) | value at the end of SETUP (1 cycle earlier) |
 | Wait states | 0 | 0; `PADDR`/`PWRITE`/`PWDATA` are already valid and stable during SETUP |
-| Cost | — | extra `PRDATA`/`PSLVERR` output flip-flops (exact count/area measured by Yosys) |
+| Cost / measured period (`ss`, `tt`) | `53` FFs, `4,693 µm²`; `19.2 ns` (`ss`), `5.3 ns` (`tt`) | `71` FFs (`+18`), `4,946 µm²` (`v1.0`: `5,121 µm²`); **`10.8 ns`** (`ss`, `v1.0`: `13.6 ns`), **`3.0 ns`** (`tt`, `v1.0`: `3.5 ns`) |
 
 ![APB3 read, both versions](apb_read_timing.png)
 
-Version 0 is kept in the repository to show the result before and after.
+Version 0 is kept in the repository to show the result before and after; `v1.0` `REG_OUT = 1` numbers are retained in `README.md` alongside `v1.1`.
 
 ## 7. Timing assumptions
 

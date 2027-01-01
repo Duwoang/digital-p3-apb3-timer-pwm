@@ -3,70 +3,65 @@
 
 === apb_timer_top ===
 
-   Number of wires:                713
-   Number of wire bits:            782
+   Number of wires:                720
+   Number of wire bits:            789
    Number of public wires:          64
    Number of public wire bits:     133
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:                737
+   Number of cells:                744
+     sky130_fd_sc_hd__a2111o_1       1
      sky130_fd_sc_hd__a2111oi_0      1
-     sky130_fd_sc_hd__a211oi_1       3
+     sky130_fd_sc_hd__a211oi_1       4
      sky130_fd_sc_hd__a21boi_0       2
-     sky130_fd_sc_hd__a21oi_1       64
+     sky130_fd_sc_hd__a21oi_1       60
      sky130_fd_sc_hd__a22oi_1       19
-     sky130_fd_sc_hd__a311oi_4       1
-     sky130_fd_sc_hd__a31oi_1       15
-     sky130_fd_sc_hd__a41oi_1        1
+     sky130_fd_sc_hd__a31oi_1       16
      sky130_fd_sc_hd__and2_0         1
-     sky130_fd_sc_hd__and3_1         1
-     sky130_fd_sc_hd__buf_4         39
-     sky130_fd_sc_hd__buf_6          9
-     sky130_fd_sc_hd__clkbuf_1       4
+     sky130_fd_sc_hd__and3_1         3
+     sky130_fd_sc_hd__buf_2          1
+     sky130_fd_sc_hd__buf_4         36
+     sky130_fd_sc_hd__buf_6          1
+     sky130_fd_sc_hd__clkbuf_1       5
      sky130_fd_sc_hd__conb_1        13
      sky130_fd_sc_hd__dfxtp_1       71
-     sky130_fd_sc_hd__inv_1         76
-     sky130_fd_sc_hd__inv_2          3
-     sky130_fd_sc_hd__lpflow_clkbufkapwr_1      7
-     sky130_fd_sc_hd__lpflow_clkinvkapwr_1      3
-     sky130_fd_sc_hd__lpflow_inputiso1p_1      1
-     sky130_fd_sc_hd__lpflow_isobufsrc_1      3
-     sky130_fd_sc_hd__nand2_1      110
-     sky130_fd_sc_hd__nand2_2        3
+     sky130_fd_sc_hd__inv_1         83
+     sky130_fd_sc_hd__inv_2          1
+     sky130_fd_sc_hd__lpflow_clkbufkapwr_1      8
+     sky130_fd_sc_hd__lpflow_inputiso0n_1      1
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      2
+     sky130_fd_sc_hd__nand2_1      183
      sky130_fd_sc_hd__nand2b_1       3
-     sky130_fd_sc_hd__nand3_1       19
-     sky130_fd_sc_hd__nand3_4        1
-     sky130_fd_sc_hd__nand3b_1       4
-     sky130_fd_sc_hd__nand4_1       37
-     sky130_fd_sc_hd__nand4_2        2
-     sky130_fd_sc_hd__nor2_1        74
-     sky130_fd_sc_hd__nor2_2         3
-     sky130_fd_sc_hd__nor2_4         3
-     sky130_fd_sc_hd__nor3_1        12
-     sky130_fd_sc_hd__nor3_2         5
-     sky130_fd_sc_hd__nor3_4         1
+     sky130_fd_sc_hd__nand3_1       25
+     sky130_fd_sc_hd__nand3b_1       5
+     sky130_fd_sc_hd__nand4_1       18
+     sky130_fd_sc_hd__nand4_2        1
+     sky130_fd_sc_hd__nand4_4        1
+     sky130_fd_sc_hd__nor2_1        61
+     sky130_fd_sc_hd__nor2_2         1
+     sky130_fd_sc_hd__nor2_4         2
+     sky130_fd_sc_hd__nor2_8         3
+     sky130_fd_sc_hd__nor3_1        26
+     sky130_fd_sc_hd__nor3_2         2
      sky130_fd_sc_hd__nor4_1        13
-     sky130_fd_sc_hd__nor4_4         3
-     sky130_fd_sc_hd__o211a_1       16
+     sky130_fd_sc_hd__nor4_2         1
+     sky130_fd_sc_hd__nor4_4         1
+     sky130_fd_sc_hd__o2111a_1       1
+     sky130_fd_sc_hd__o211ai_1       6
      sky130_fd_sc_hd__o21a_1         1
-     sky130_fd_sc_hd__o21ai_0       42
-     sky130_fd_sc_hd__o21ai_1       12
-     sky130_fd_sc_hd__o21ai_2        1
-     sky130_fd_sc_hd__o21bai_2       1
+     sky130_fd_sc_hd__o21ai_0       24
+     sky130_fd_sc_hd__o21ai_1        2
+     sky130_fd_sc_hd__o21bai_1       3
      sky130_fd_sc_hd__o221a_2        1
-     sky130_fd_sc_hd__o221ai_1       1
+     sky130_fd_sc_hd__o221ai_1       2
      sky130_fd_sc_hd__o2bb2ai_1      1
-     sky130_fd_sc_hd__o311ai_0       5
-     sky130_fd_sc_hd__o311ai_1       7
-     sky130_fd_sc_hd__o31ai_1        1
-     sky130_fd_sc_hd__or2_1          1
+     sky130_fd_sc_hd__o31ai_1        2
      sky130_fd_sc_hd__or2_2          1
      sky130_fd_sc_hd__or4_1          1
-     sky130_fd_sc_hd__or4_4          1
-     sky130_fd_sc_hd__xnor2_1        5
-     sky130_fd_sc_hd__xnor3_1        2
-     sky130_fd_sc_hd__xor2_1         7
+     sky130_fd_sc_hd__xnor2_1        7
+     sky130_fd_sc_hd__xnor3_1        6
+     sky130_fd_sc_hd__xor2_1        11
 
-   Chip area for module '\apb_timer_top': 5121.161600
+   Chip area for module '\apb_timer_top': 4945.993600
 

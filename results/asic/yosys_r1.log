@@ -30,7 +30,7 @@
   check -assert
   select -assert-none t:*DLATCH*
   dfflibmap -liberty /home/dell/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
-  abc -D 1000 -script /tmp/tmp.5f2rKyQvu9 -liberty /home/dell/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+  abc -D 1000 -script /tmp/tmp.TUnJ16DArZ -liberty /home/dell/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
   opt_clean -purge
   iopadmap -bits -outpad sky130_fd_sc_hd__buf_4 A:X apb_timer_top
   hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
@@ -771,10 +771,10 @@ Removed 0 unused modules.
 
 === apb_timer_top ===
 
-   Number of wires:                328
-   Number of wire bits:           1314
-   Number of public wires:          69
-   Number of public wire bits:     466
+   Number of wires:                329
+   Number of wire bits:           1315
+   Number of public wires:          70
+   Number of public wire bits:     467
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
@@ -1065,7 +1065,7 @@ Mapping DFF cells in module `\apb_timer_top':
 11. Executing ABC pass (technology mapping using ABC).
 
 11.1. Extracting gate netlist of module `\apb_timer_top' to `<abc-temp-dir>/input.blif'..
-Extracted 801 gates and 900 wires to a netlist network with 97 inputs and 72 outputs.
+Extracted 801 gates and 901 wires to a netlist network with 98 inputs and 72 outputs.
 
 11.1.1. Executing ABC.
 Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
@@ -1073,7 +1073,7 @@ ABC: ABC command line: "source <abc-temp-dir>/abc.script".
 ABC: 
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_lib -w /home/dell/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib 
-ABC: Parsing finished successfully.  Parsing time =     0.10 sec
+ABC: Parsing finished successfully.  Parsing time =     0.08 sec
 ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
 ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
 ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
@@ -1168,91 +1168,84 @@ ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2
 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
 ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
-ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/home/dell/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use).  Time =     0.14 sec
-ABC: Memory =   19.81 MB. Time =     0.14 sec
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/home/dell/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use).  Time =     0.12 sec
+ABC: Memory =   19.81 MB. Time =     0.12 sec
 ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
-ABC: + source /tmp/tmp.5f2rKyQvu9 
+ABC: + source /tmp/tmp.TUnJ16DArZ 
 ABC: Cannot meet the target required times (1000.00). Continue anyway.
-ABC: WireLoad = "none"  Gates =    617 ( 17.0 %)   Cap =  5.5 ff (  5.0 %)   Area =     3380.74 ( 86.1 %)   Delay =  1620.44 ps  ( 23.7 %)               
-ABC: Path  0 --      64 : 0    1 pi                        A =   0.00  Df =   0.0   -0.0 ps  S =   0.0 ps  Cin =  0.0 ff  Cout =   2.5 ff  Cmax =   0.0 ff  G =    0  
-ABC: Path  1 --     280 : 4    1 sky130_fd_sc_hd__or4_4    A =  11.26  Df = 507.4 -410.4 ps  S =  82.4 ps  Cin =  2.4 ff  Cout =   4.7 ff  Cmax = 534.7 ff  G =  181  
-ABC: Path  2 --     281 : 3    2 sky130_fd_sc_hd__nor3_2   A =  10.01  Df = 637.2 -508.4 ps  S = 147.3 ps  Cin =  4.4 ff  Cout =   4.9 ff  Cmax =  92.5 ff  G =  108  
-ABC: Path  3 --     287 : 3    1 sky130_fd_sc_hd__nand3_1  A =   5.00  Df = 723.4 -283.9 ps  S =  70.3 ps  Cin =  2.4 ff  Cout =   2.5 ff  Cmax = 146.5 ff  G =   98  
-ABC: Path  4 --     288 : 3    1 sky130_fd_sc_hd__a21oi_1  A =   5.00  Df = 869.6 -111.1 ps  S = 143.8 ps  Cin =  2.3 ff  Cout =   4.7 ff  Cmax =  74.2 ff  G =  189  
-ABC: Path  5 --     355 : 3    2 sky130_fd_sc_hd__o21ai_2  A =   8.76  Df = 958.7  -35.2 ps  S = 168.9 ps  Cin =  4.5 ff  Cout =  11.0 ff  Cmax = 139.2 ff  G =  236  
-ABC: Path  6 --     481 : 5    6 sky130_fd_sc_hd__a311oi_4 A =  26.28  Df =1274.0 -203.6 ps  S = 353.8 ps  Cin =  8.4 ff  Cout =  19.1 ff  Cmax = 133.7 ff  G =  219  
-ABC: Path  7 --     482 : 1   10 sky130_fd_sc_hd__buf_6    A =  11.26  Df =1452.7 -217.5 ps  S =  63.5 ps  Cin =  4.6 ff  Cout =  23.7 ff  Cmax = 785.5 ff  G =  501  
-ABC: Path  8 --     616 : 4    1 sky130_fd_sc_hd__nand4_1  A =   6.26  Df =1519.9 -226.8 ps  S =  66.0 ps  Cin =  2.3 ff  Cout =   2.4 ff  Cmax = 124.5 ff  G =   99  
-ABC: Path  9 --     617 : 3    1 sky130_fd_sc_hd__a21oi_1  A =   5.00  Df =1620.4  -99.6 ps  S =  60.7 ps  Cin =  2.3 ff  Cout =   0.0 ff  Cmax =  74.2 ff  G =    0  
-ABC: Start-point = pi63 (\PWDATA [17]).  End-point = po35 ($auto$rtlil.cc:2620:MuxGate$2089).
+ABC: WireLoad = "none"  Gates =    624 ( 15.9 %)   Cap =  5.1 ff (  2.9 %)   Area =     3205.57 ( 92.5 %)   Delay =  1387.58 ps  (  7.1 %)               
+ABC: Path  0 --      34 : 0    6 pi                       A =   0.00  Df =   0.0   -0.0 ps  S =   0.0 ps  Cin =  0.0 ff  Cout =  31.6 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --     176 : 2    7 sky130_fd_sc_hd__nor2_8  A =  20.02  Df = 120.7  -91.9 ps  S = 117.6 ps  Cin = 16.9 ff  Cout =  22.3 ff  Cmax = 433.1 ff  G =  128  
+ABC: Path  2 --     180 : 4    4 sky130_fd_sc_hd__nand4_4 A =  21.27  Df = 231.2 -103.8 ps  S = 106.7 ps  Cin =  8.6 ff  Cout =  16.7 ff  Cmax = 358.0 ff  G =  184  
+ABC: Path  3 --     181 : 2    6 sky130_fd_sc_hd__nor2_4  A =  11.26  Df = 376.6 -193.8 ps  S = 130.6 ps  Cin =  8.7 ff  Cout =  16.2 ff  Cmax = 251.8 ff  G =  181  
+ABC: Path  4 --     189 : 2    2 sky130_fd_sc_hd__nand2_1 A =   3.75  Df = 460.8 -205.4 ps  S =  72.7 ps  Cin =  2.3 ff  Cout =   6.1 ff  Cmax = 166.6 ff  G =  251  
+ABC: Path  5 --     190 : 3    2 sky130_fd_sc_hd__xnor3_1 A =  22.52  Df = 674.6 -198.5 ps  S =  79.3 ps  Cin =  3.7 ff  Cout =   4.9 ff  Cmax = 154.7 ff  G =  127  
+ABC: Path  6 --     556 : 4    1 sky130_fd_sc_hd__nand4_1 A =   6.26  Df = 804.7  -56.7 ps  S = 133.4 ps  Cin =  2.3 ff  Cout =   9.0 ff  Cmax = 124.5 ff  G =  357  
+ABC: Path  7 --     561 : 4    7 sky130_fd_sc_hd__nor4_4  A =  21.27  Df =1173.4 -103.6 ps  S = 375.1 ps  Cin =  8.5 ff  Cout =  19.8 ff  Cmax = 112.6 ff  G =  217  
+ABC: Path  8 --     562 : 1   10 sky130_fd_sc_hd__buf_6   A =  11.26  Df =1356.2 -152.4 ps  S =  66.2 ps  Cin =  4.6 ff  Cout =  24.9 ff  Cmax = 785.5 ff  G =  503  
+ABC: Path  9 --     563 : 3    1 sky130_fd_sc_hd__nor3_1  A =   5.00  Df =1387.6 -118.2 ps  S =  78.6 ps  Cin =  2.4 ff  Cout =   0.0 ff  Cmax =  52.2 ff  G =    0  
+ABC: Start-point = pi33 (\u_regs.period_q [1]).  End-point = po19 ($auto$rtlil.cc:2620:MuxGate$2055).
 ABC: + write_blif <abc-temp-dir>/output.blif 
 
 11.1.2. Re-integrating ABC results.
-ABC RESULTS:   sky130_fd_sc_hd__or2_1 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__lpflow_inputiso1p_1 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:        3
-ABC RESULTS:   sky130_fd_sc_hd__o221ai_1 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__or4_4 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__o2bb2ai_1 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__a41oi_1 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__inv_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_8 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nand4_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_4 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand4_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o2111a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_1 cells:        2
 ABC RESULTS:   sky130_fd_sc_hd__or2_2 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:        5
-ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        4
-ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__o221a_2 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__o21bai_2 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__o21ai_2 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__nor3_4 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__nor2_4 cells:        3
-ABC RESULTS:   sky130_fd_sc_hd__nand3_4 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__nand2_2 cells:        3
-ABC RESULTS:   sky130_fd_sc_hd__nor2_2 cells:        3
-ABC RESULTS:   sky130_fd_sc_hd__nor4_4 cells:        3
-ABC RESULTS:   sky130_fd_sc_hd__inv_2 cells:        3
-ABC RESULTS:   sky130_fd_sc_hd__xnor3_1 cells:        2
-ABC RESULTS:   sky130_fd_sc_hd__nand4_2 cells:        2
-ABC RESULTS:   sky130_fd_sc_hd__a311oi_4 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__lpflow_clkinvkapwr_1 cells:        3
-ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:       19
-ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__nor3_2 cells:        5
-ABC RESULTS:   sky130_fd_sc_hd__a21boi_0 cells:        2
-ABC RESULTS:   sky130_fd_sc_hd__o211a_1 cells:       16
-ABC RESULTS:   sky130_fd_sc_hd__clkbuf_1 cells:        4
-ABC RESULTS:   sky130_fd_sc_hd__buf_6 cells:        9
-ABC RESULTS:   sky130_fd_sc_hd__buf_4 cells:        3
-ABC RESULTS:   sky130_fd_sc_hd__lpflow_clkbufkapwr_1 cells:        7
-ABC RESULTS:   sky130_fd_sc_hd__o21ai_1 cells:       12
-ABC RESULTS:   sky130_fd_sc_hd__o311ai_0 cells:        5
-ABC RESULTS:   sky130_fd_sc_hd__o311ai_1 cells:        7
-ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:       37
-ABC RESULTS:   sky130_fd_sc_hd__lpflow_isobufsrc_1 cells:        3
-ABC RESULTS:   sky130_fd_sc_hd__a2111oi_0 cells:        1
-ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:       19
-ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__nor4_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:        3
 ABC RESULTS:   sky130_fd_sc_hd__or4_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o221a_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nor2_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor3_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__buf_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_inputiso0n_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__xnor3_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__nor4_4 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__buf_6 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_clkbufkapwr_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__clkbuf_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__a2111o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_isobufsrc_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        5
 ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:       13
-ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:      110
-ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:       15
-ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:       42
-ABC RESULTS:   sky130_fd_sc_hd__inv_1 cells:       76
-ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:       64
-ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:       74
-ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:        3
-ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:       25
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_0 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:      183
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:       16
+ABC RESULTS:   sky130_fd_sc_hd__o221ai_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:       24
+ABC RESULTS:   sky130_fd_sc_hd__inv_1 cells:       83
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:       60
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:       61
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:       26
 ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:        1
 ABC RESULTS:        internal signals:      731
-ABC RESULTS:           input signals:       97
+ABC RESULTS:           input signals:       98
 ABC RESULTS:          output signals:       72
 Removing temp directory.
 
 12. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \apb_timer_top..
-Removed 0 unused cells and 514 unused wires.
+Removed 0 unused cells and 516 unused wires.
 
 13. Executing IOPADMAP pass (mapping inputs/outputs to IO-PAD cells).
-Marking already mapped port: sky130_fd_sc_hd__buf_4.X[0].
 Don't map input port apb_timer_top.PADDR: Missing option -inpad.
 Don't map input port apb_timer_top.PCLK: Missing option -inpad.
 Don't map input port apb_timer_top.PENABLE: Missing option -inpad.
@@ -1282,72 +1275,67 @@ Found and reported 0 problems.
 
 === apb_timer_top ===
 
-   Number of wires:                713
-   Number of wire bits:            782
+   Number of wires:                720
+   Number of wire bits:            789
    Number of public wires:          64
    Number of public wire bits:     133
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:                737
+   Number of cells:                744
+     sky130_fd_sc_hd__a2111o_1       1
      sky130_fd_sc_hd__a2111oi_0      1
-     sky130_fd_sc_hd__a211oi_1       3
+     sky130_fd_sc_hd__a211oi_1       4
      sky130_fd_sc_hd__a21boi_0       2
-     sky130_fd_sc_hd__a21oi_1       64
+     sky130_fd_sc_hd__a21oi_1       60
      sky130_fd_sc_hd__a22oi_1       19
-     sky130_fd_sc_hd__a311oi_4       1
-     sky130_fd_sc_hd__a31oi_1       15
-     sky130_fd_sc_hd__a41oi_1        1
+     sky130_fd_sc_hd__a31oi_1       16
      sky130_fd_sc_hd__and2_0         1
-     sky130_fd_sc_hd__and3_1         1
-     sky130_fd_sc_hd__buf_4         39
-     sky130_fd_sc_hd__buf_6          9
-     sky130_fd_sc_hd__clkbuf_1       4
+     sky130_fd_sc_hd__and3_1         3
+     sky130_fd_sc_hd__buf_2          1
+     sky130_fd_sc_hd__buf_4         36
+     sky130_fd_sc_hd__buf_6          1
+     sky130_fd_sc_hd__clkbuf_1       5
      sky130_fd_sc_hd__conb_1        13
      sky130_fd_sc_hd__dfxtp_1       71
-     sky130_fd_sc_hd__inv_1         76
-     sky130_fd_sc_hd__inv_2          3
-     sky130_fd_sc_hd__lpflow_clkbufkapwr_1      7
-     sky130_fd_sc_hd__lpflow_clkinvkapwr_1      3
-     sky130_fd_sc_hd__lpflow_inputiso1p_1      1
-     sky130_fd_sc_hd__lpflow_isobufsrc_1      3
-     sky130_fd_sc_hd__nand2_1      110
-     sky130_fd_sc_hd__nand2_2        3
+     sky130_fd_sc_hd__inv_1         83
+     sky130_fd_sc_hd__inv_2          1
+     sky130_fd_sc_hd__lpflow_clkbufkapwr_1      8
+     sky130_fd_sc_hd__lpflow_inputiso0n_1      1
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      2
+     sky130_fd_sc_hd__nand2_1      183
      sky130_fd_sc_hd__nand2b_1       3
-     sky130_fd_sc_hd__nand3_1       19
-     sky130_fd_sc_hd__nand3_4        1
-     sky130_fd_sc_hd__nand3b_1       4
-     sky130_fd_sc_hd__nand4_1       37
-     sky130_fd_sc_hd__nand4_2        2
-     sky130_fd_sc_hd__nor2_1        74
-     sky130_fd_sc_hd__nor2_2         3
-     sky130_fd_sc_hd__nor2_4         3
-     sky130_fd_sc_hd__nor3_1        12
-     sky130_fd_sc_hd__nor3_2         5
-     sky130_fd_sc_hd__nor3_4         1
+     sky130_fd_sc_hd__nand3_1       25
+     sky130_fd_sc_hd__nand3b_1       5
+     sky130_fd_sc_hd__nand4_1       18
+     sky130_fd_sc_hd__nand4_2        1
+     sky130_fd_sc_hd__nand4_4        1
+     sky130_fd_sc_hd__nor2_1        61
+     sky130_fd_sc_hd__nor2_2         1
+     sky130_fd_sc_hd__nor2_4         2
+     sky130_fd_sc_hd__nor2_8         3
+     sky130_fd_sc_hd__nor3_1        26
+     sky130_fd_sc_hd__nor3_2         2
      sky130_fd_sc_hd__nor4_1        13
-     sky130_fd_sc_hd__nor4_4         3
-     sky130_fd_sc_hd__o211a_1       16
+     sky130_fd_sc_hd__nor4_2         1
+     sky130_fd_sc_hd__nor4_4         1
+     sky130_fd_sc_hd__o2111a_1       1
+     sky130_fd_sc_hd__o211ai_1       6
      sky130_fd_sc_hd__o21a_1         1
-     sky130_fd_sc_hd__o21ai_0       42
-     sky130_fd_sc_hd__o21ai_1       12
-     sky130_fd_sc_hd__o21ai_2        1
-     sky130_fd_sc_hd__o21bai_2       1
+     sky130_fd_sc_hd__o21ai_0       24
+     sky130_fd_sc_hd__o21ai_1        2
+     sky130_fd_sc_hd__o21bai_1       3
      sky130_fd_sc_hd__o221a_2        1
-     sky130_fd_sc_hd__o221ai_1       1
+     sky130_fd_sc_hd__o221ai_1       2
      sky130_fd_sc_hd__o2bb2ai_1      1
-     sky130_fd_sc_hd__o311ai_0       5
-     sky130_fd_sc_hd__o311ai_1       7
-     sky130_fd_sc_hd__o31ai_1        1
-     sky130_fd_sc_hd__or2_1          1
+     sky130_fd_sc_hd__o31ai_1        2
      sky130_fd_sc_hd__or2_2          1
      sky130_fd_sc_hd__or4_1          1
-     sky130_fd_sc_hd__or4_4          1
-     sky130_fd_sc_hd__xnor2_1        5
-     sky130_fd_sc_hd__xnor3_1        2
-     sky130_fd_sc_hd__xor2_1         7
+     sky130_fd_sc_hd__xnor2_1        7
+     sky130_fd_sc_hd__xnor3_1        6
+     sky130_fd_sc_hd__xor2_1        11
 
-   Chip area for module '\apb_timer_top': 5121.161600
+   Chip area for module '\apb_timer_top': 4945.993600
 
 19. Executing Verilog backend.
 
@@ -1357,6 +1345,6 @@ Found and reported 0 problems.
 Dumping module `\apb_timer_top'.
 
 Warnings: 26 unique messages, 234 total
-End of script. Logfile hash: 721def5329, CPU: user 1.15s system 0.04s, MEM: 42.61 MB peak
+End of script. Logfile hash: f8c70fafd6, CPU: user 0.86s system 0.04s, MEM: 42.46 MB peak
 Yosys 0.33 (git sha1 2584903a060, gcc 12.3.0-0 -fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/yosys_1693941697146/work=/usr/local/src/conda/yosys-0.33 -fdebug-prefix-map=/home/dell/eda-env=/usr/local/src/conda-prefix -fPIC -Os)
-Time spent: 35% 1x abc (0 sec), 10% 2x read_liberty (0 sec), ...
+Time spent: 32% 1x abc (0 sec), 10% 2x read_liberty (0 sec), ...

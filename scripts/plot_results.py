@@ -41,7 +41,7 @@ def panel(out, x0, pw, title, rows, x_ticks, y_min, y_max, callout):
     out.append(f'<rect x="{px0}" y="{yz:.1f}" width="{px1-px0}" height="{y1-yz:.1f}" fill="{RED_BG}"/>')
     out.append(f'<line x1="{px0}" y1="{yz:.1f}" x2="{px1}" y2="{yz:.1f}" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="4,3"/>')
     # Y ticks (explicit clean multiples including 0)
-    y_ticks = [-4, -2, 0, 2, 4] if (y_max - y_min) <= 10 else [-2, 0, 2, 4, 6, 8, 10]
+    y_ticks = [-4, -2, 0, 2, 4, 6] if y_max <= 7 else [-2, 0, 2, 4, 6, 8, 10]
     for yv in y_ticks:
         yy = Y(yv)
         if yv != 0:
@@ -78,7 +78,7 @@ def main():
         f'<text x="28" y="46" font-family="{SANS}" font-size="10.5" fill="{SUB}">Source: results/asic/sweep_*.csv  ·  registering PRDATA/PSLVERR in SETUP removes in2out path</text>',
         f'<line x1="28" y1="56" x2="{W-28}" y2="56" stroke="{RULE}" stroke-width="1"/>',
     ]
-    panel(out, 28, 354, "(a) ss corner (−40 °C, 1.40 V)", ss, [8, 10, 12, 14, 16, 18, 20], -5, 5, limits(ss))
+    panel(out, 28, 354, "(a) ss corner (−40 °C, 1.40 V)", ss, [8, 10, 12, 14, 16, 18, 20], -5, 6.5, limits(ss))
     panel(out, 398, 354, "(b) tt corner (25 °C, 1.80 V)", tt, [2, 4, 6, 8, 10, 14, 20], -2, 11, limits(tt))
     # Shared bottom legend
     yl = 320
