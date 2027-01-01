@@ -22,15 +22,17 @@ Not drawn: `PCLK`, `PRESETn`, and the read-back of `count`, `irq_pending`, `pwm_
 
 ## Key Results (`sky130_fd_sc_hd`, Pre-Layout, Ideal Clock)
 
-| Metric | `REG_OUT = 0` (comb bus) | `REG_OUT = 1` (`v1.0` → **`v1.1`**) | Delta (`v1.1` vs `r0`) |
+| | `REG_OUT = 0` | `REG_OUT = 1`, v1.0 | `REG_OUT = 1`, v1.1 |
 | :--- | :---: | :---: | :---: |
-| Critical path type | `in2out` (`PWDATA → PSLVERR`, error check) | `in2reg` (`v1.0`: `PWDATA →` reg; **`v1.1`**: `PADDR[4] →` reg; no `in2out`) | — |
-| Setup slack @ `20 ns` (`ss` / `tt` / `ff`) | `+0.324` / `+5.916` / `+6.655 ns` | `v1.0`: `+3.854` / `+9.914` / `+10.704 ns`<br>**`v1.1`: `+5.562` / `+10.201` / `+10.879 ns`** | **`+5.238 ns` (`ss`)** |
-| Hold slack @ `20 ns` (`ss` / `tt` / `ff`) | `+0.487` / `+0.243` / `+0.177 ns` | `v1.0`: `+0.487` / `+0.243` / `+0.160 ns`<br>**`v1.1`: `+0.520` / `+0.252` / `+0.160 ns`** | all `> 0` |
-| Shortest period (`ss`, swept) | `19.2 ns` pass / `19 ns` fail | `v1.0`: `13.6 ns` pass / `13.5 ns` fail<br>**`v1.1`: `10.8 ns` pass / `10.7 ns` fail** | **`−44%`** |
-| Shortest period (`tt`, swept) | `5.3 ns` pass / `5.2 ns` fail | `v1.0`: `3.5 ns` pass / `3.4 ns` fail<br>**`v1.1`: `3.0 ns` pass / `2.9 ns` fail** | **`−43%`** |
-| Flip-flops / Cell area (`tt`) | `53` / `4,693.25 µm²` | `v1.0`: `71` / `5,121.16 µm²`<br>**`v1.1`: `71` / `4,945.99 µm²`** | `+18` FFs / **`+5.4%` area** (`−3.4%` vs `v1.0`) |
-| Gate-level simulation | `PASS` (`45` checks) | `PASS` (`45` checks) | `0` mismatches |
+| Critical path | `PWDATA → PSLVERR` | `PWDATA →` register | `PADDR[4] →` register |
+| Shortest period, `ss` | 19.2 ns | 13.6 ns | **10.8 ns** |
+| Shortest period, `tt` | 5.3 ns | 3.5 ns | **3.0 ns** |
+| Setup slack at 20 ns, `ss` / `tt` / `ff` | +0.324 / +5.916 / +6.655 ns | +3.854 / +9.914 / +10.704 ns | +5.562 / +10.201 / +10.879 ns |
+| Hold slack at 20 ns, `ss` / `tt` / `ff` | +0.487 / +0.243 / +0.177 ns | +0.487 / +0.243 / +0.160 ns | +0.520 / +0.252 / +0.160 ns |
+| Cell area (`tt`) | 4,693 µm² | 5,121 µm² | 4,946 µm² |
+| Flip-flops | 53 | 71 | 71 |
+
+The same 45 top-level checks pass on both mapped netlists. The logs of the v1.0 column are in tag [`v1.0.1`](https://github.com/Duwoang/digital-p3-apb3-timer-pwm/tree/v1.0.1/results/asic).
 
 Evidence: [results/asic/sweep_ss_n40C_1v40.csv](results/asic/sweep_ss_n40C_1v40.csv), [results/asic/sweep_tt_025C_1v80.csv](results/asic/sweep_tt_025C_1v80.csv), [results/asic/stat_r0.txt](results/asic/stat_r0.txt), [results/asic/stat_r1.txt](results/asic/stat_r1.txt), [results/asic/sta_r1_p20_ss_n40C_1v40.log](results/asic/sta_r1_p20_ss_n40C_1v40.log), [results/asic/gls_r0.log](results/asic/gls_r0.log), [results/asic/gls_r1.log](results/asic/gls_r1.log).
 
@@ -40,9 +42,7 @@ Evidence: [results/asic/sweep_ss_n40C_1v40.csv](results/asic/sweep_ss_n40C_1v40.
 
 With `REG_OUT = 0` the logic delay is spent inside `ACCESS`, in the same cycle as both I/O delays. With `REG_OUT = 1` the data is captured at the end of `SETUP` and leaves a flip-flop, with no wait state.
 
-### 3-Corner STA @ `20 ns` (`STA_FLOW_OK=YES`, `TIMING_TARGET_MET=PASS`)
-- **`REG_OUT = 0`:** `in2out` dominates (`ss: +0.324`, `tt: +5.916`, `ff: +6.655 ns`); `reg2reg` still has `10.831 ns` slack at `ss`.
-- **`REG_OUT = 1` (`v1.1`):** `in2out` is `-` (gone); gating `wr_ok` with the registered `pslverr_q` removes the error-check-to-enable tail from `ACCESS`, shifting the worst `in2reg` path to `PADDR[4] → _1284_/D` (`ss: +5.562`, `tt: +10.201`, `ff: +10.879 ns`, `reg2reg` slack `11.527 ns` at `ss`).
+v1.1 uses the error bit that is already registered at the end of `SETUP` to gate the write. The error check no longer sits in front of the register enables, so the path is shorter and the area is smaller.
 
 ## Verification Approach
 
@@ -76,7 +76,7 @@ With `REG_OUT = 0` the logic delay is spent inside `ACCESS`, in the same cycle a
 ## Sources & AI Assistance
 
 - ARM AMBA 3 APB Protocol Specification (v1.0) for `PSEL`/`PENABLE`/`PREADY`/`PSLVERR` phase rules; SkyWater `sky130_fd_sc_hd` Liberty libraries (Apache-2.0) via OpenROAD.
-- AI tools (Claude) suggested the RTL structure and prepared the starting skeleton, scripts and diagrams; the author wrote and implemented the RTL, assertions, constraints and testbenches from them. AI also helped with the final review: a few extra tests and the documentation. All results are backed by logs in `results/`.
+- AI tools (Claude) set the direction of the project and prepared the skeleton: the RTL structure, the scripts and the diagrams. The author implemented the RTL, the assertions, the constraints and the testbenches on that skeleton. The idea of v1.1 (reuse the registered error bit) came from an AI review of the critical path; the author implemented it and repeated all checks. AI also helped with the wording of the documents.
 
 ## Quick Start
 
