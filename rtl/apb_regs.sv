@@ -80,8 +80,8 @@ module apb_regs #(
     endcase
   end
 
-  logic wr_ok;
-  assign wr_ok   = psel && penable && pwrite && !err_val;
+  logic wr_ok, err_wr;
+  assign wr_ok   = psel && penable && pwrite && !err_wr;
   assign irq_clr = wr_ok && (paddr == ADDR_STATUS) && pwdata[0];
 
   // Register bank writes (only at completing ACCESS edge with !err_val)
@@ -119,9 +119,11 @@ module apb_regs #(
       end
       assign prdata  = prdata_q;
       assign pslverr = pslverr_q;
+      assign err_wr  = pslverr_q;   // v1.1: gate writes from registered SETUP error bit
     end else begin : g_comb_out
       assign prdata  = (psel && penable && !pwrite && !err_val) ? rd_val : 32'd0;
       assign pslverr = psel && penable && err_val;
+      assign err_wr  = err_val;
     end
   endgenerate
 endmodule
